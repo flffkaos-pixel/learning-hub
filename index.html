@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Resources Hub - IELTS, HSK & English</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f172a;--surface:#1e293b;--surface2:#334155;--text:#e2e8f0;--text2:#94a3b8;--primary:#60a5fa;--primary-light:#1e3a5f;--border:#334155;--hover:#1e3a5f;--shadow:0 2px 8px rgba(0,0,0,.3);--radius:12px;--radius-sm:8px;--card-bg:#1e293b}
+[data-theme=light]{--bg:#f4f6f9;--surface:#fff;--surface2:#f0f2f5;--text:#1a1a2e;--text2:#555;--primary:#2563eb;--primary-light:#dbeafe;--border:#e2e8f0;--hover:#e8f0fe;--shadow:0 2px 8px rgba(0,0,0,.08);--card-bg:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);transition:.2s;min-height:100vh}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+header h1{font-size:22px;font-weight:700;flex:1}
+header h1 span{color:var(--primary)}
+header .sub{font-size:13px;color:var(--text2)}
+.btn{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 14px;cursor:pointer;font-size:13px;color:var(--text);white-space:nowrap}
+.btn:hover{background:var(--primary-light);border-color:var(--primary);color:var(--primary)}
+.container{max-width:1200px;margin:0 auto;padding:24px}
+
+.hero{text-align:center;padding:40px 0 32px}
+.hero h2{font-size:28px;margin-bottom:8px}
+.hero p{color:var(--text2);font-size:15px;max-width:600px;margin:0 auto}
+.hero-stats{display:flex;justify-content:center;gap:16px;margin-top:24px;flex-wrap:wrap}
+.stat{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px 24px;text-align:center;min-width:120px}
+.stat .num{font-size:24px;font-weight:700;color:var(--primary)}
+.stat .label{font-size:12px;color:var(--text2);margin-top:2px}
+
+.category{margin-bottom:40px}
+.category-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--primary-light)}
+.category-header h3{font-size:20px}
+.category-header .badge{font-size:12px;background:var(--primary-light);color:var(--primary);padding:2px 10px;border-radius:12px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:.2s;text-decoration:none;color:var(--text);display:flex;flex-direction:column}
+.card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 4px 16px rgba(96,165,250,.15)}
+.card .icon{font-size:28px;margin-bottom:8px}
+.card h4{font-size:15px;margin-bottom:4px}
+.card p{font-size:13px;color:var(--text2);flex:1}
+.card .meta{font-size:11px;color:var(--primary);margin-top:8px;display:flex;align-items:center;gap:4px}
+.card .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.card .tags span{font-size:10px;padding:2px 8px;border-radius:10px;background:var(--surface2);border:1px solid var(--border)}
+
+.ielts-bands{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+.band-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-decoration:none;color:var(--text);text-align:center;transition:.2s}
+.band-card:hover{border-color:var(--primary);background:var(--primary-light)}
+.band-card .level{font-size:18px;font-weight:700;color:var(--primary)}
+.band-card .label{font-size:12px;color:var(--text2);margin-top:2px}
+
+.hsk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
+.hsk-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-decoration:none;color:var(--text);text-align:center;transition:.2s}
+.hsk-card:hover{border-color:#ef4444;background:rgba(239,68,68,.1)}
+.hsk-card .level{font-size:20px;font-weight:700;color:#ef4444}
+.hsk-card .label{font-size:11px;color:var(--text2);margin-top:2px}
+
+.vol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.vol-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-decoration:none;color:var(--text);transition:.2s}
+.vol-card:hover{border-color:var(--primary);background:var(--primary-light);transform:translateY(-1px)}
+.vol-card .vol-icon{font-size:24px;margin-bottom:4px}
+.vol-card .vol-name{font-weight:600;font-size:14px}
+.vol-card .vol-desc{font-size:11px;color:var(--text2);margin-top:2px}
+
+footer{text-align:center;padding:24px;color:var(--text2);font-size:13px;border-top:1px solid var(--border);margin-top:40px}
+
+@media(max-width:768px){header{padding:12px 16px;flex-wrap:wrap}.container{padding:16px}.cards{grid-template-columns:1fr}.vol-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎯 Learning <span>Resource Hub</span></h1>
+  <button class="btn" onclick="toggleTheme()">🌓 Theme</button>
+</header>
+
+<div class="container">
+
+  <div class="hero">
+    <h2>IELTS · HSK · English Grammar & Vocabulary</h2>
+    <p>Curated collection of free learning resources — Cambridge IELTS practice volumes, HSK preparation materials, English grammar guides, and more.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">10</div><div class="label">IELTS Volumes</div></div>
+      <div class="stat"><div class="num">5</div><div class="label">HSK Levels</div></div>
+      <div class="stat"><div class="num">8</div><div class="label">Grammar & Vocab</div></div>
+      <div class="stat"><div class="num">4</div><div class="label">IELTS Bands</div></div>
+    </div>
+  </div>
+
+  <!-- Cambridge IELTS Volumes -->
+  <div class="category">
+    <div class="category-header">
+      <h3>📚 Cambridge IELTS VOL 1–9 + Cam 21</h3>
+      <span class="badge">430+ files</span>
+    </div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:12px">Full practice tests: Listening (MP3), Reading (PDF), Answer Keys, Transcripts & Explanations</p>
+    <div class="vol-grid">
+      <a class="vol-card" href="https://drive.google.com/drive/folders/1P82hhSNs76NqnN4O4yPE-B4P79JuJbop" target="_blank">
+        <div class="vol-icon">📖</div>
+        <div class="vol-name">Cam 21</div>
+        <div class="vol-desc">4 tests · MP3 + PDF</div>
+      </a>
+      <a class="vol-card" href="https://drive.google.com/drive/folders/1P82hhSNs76NqnN4O4yPE-B4P79JuJbop" target="_blank">
+        <div class="vol-icon">📘</div>
+        <div class="vol-name">Vol 1</div>
+        <div class="vol-desc">10 tests · Audio + PDF + Transcript</div>
+      </a>
+      <a class="vol-card" href="https://drive.google.com/drive/folders/1P82hhSNs76NqnN4O4yPE-B4P79JuJbop" target="_blank">
+        <div class="vol-icon">📗</div>
+        <div class="vol-name">Vol 2</div>
+        <div class="vol-desc">10 tests · Key + Audio + Reading</div>
+      </a>
+      <a class="vol-card" href="https://drive.google.com/drive/folders/1P82hhSNs76NqnN4O4yPE-B4P79JuJbop" target="_blank">
+        <div class="vol-icon">📕</div>
+        <div class="vol-name">Vol 3</div>
+        <div class="vol-desc">10 tests · Listening PDF</div>
+      </a>
+      <a class="vol-card" href="https://drive.google.com/drive/folders/1P82hhSNs76NqnN4O4yPE-B4P79JuJbop" target="_blank">
+        <div class="vol-icon">📙</div>
+        <div class="vol-name">Vol 4</div>
+        <div class="vol-desc">10 tests · Audio + Reading + Key</div>
+      </a>
+      <a class="vol-card" href="https://drive.google.com/drive/folders/1P82hhSNs76NqnN4O4yPE-B4P79JuJbop" target="_blank">
+        <div class="vol-icon">📘</div>
+        <div class="vol-name">VOL 5</div>
+        <div class="vol-desc">Listening + Reading + Writing</div>
+      </a>
+      <a class="vol-card" href="https://drive.google.com/drive/folders/1P82hhSNs76NqnN4O4yPE-B4P79JuJbop" target="_blank">
+        <div class="vol-icon">📗</div>
+        <div class="vol-name">Vol 6</div>
+        <div class="vol-desc">6 tests · Audio + Transcript</div>
+      </a>
+      <a class="vol-card" href="https://drive.google.com/drive/folders/1P82hhSNs76NqnN4O4yPE-B4P79JuJbop" target="_blank">
+        <div class="vol-icon">📕</div>
+        <div class="vol-name">vol 7</div>
+        <div class="vol-desc">Explanation + Transcript</div>
+      </a>
+      <a class="vol-card" href="https://drive.google.com/drive/folders/1P82hhSNs76NqnN4O4yPE-B4P79JuJbop" target="_blank">
+        <div class="vol-icon">📙</div>
+        <div class="vol-name">VOL 8</div>
+        <div class="vol-desc">Focus Real · Key + Explain</div>
+      </a>
+      <a class="vol-card" href="https://drive.google.com/drive/folders/1P82hhSNs76NqnN4O4yPE-B4P79JuJbop" target="_blank">
+        <div class="vol-icon">📘</div>
+        <div class="vol-name">Vol 9</div>
+        <div class="vol-desc">Key + Transcript + Explanation</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- IELTS Online Resources -->
+  <div class="category">
+    <div class="category-header">
+      <h3>🌐 IELTS Online Tools</h3>
+      <span class="badge">Free</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="http://engnovate.com" target="_blank">
+        <div class="icon">🎧</div>
+        <h4>Engnovate</h4>
+        <p>IELTS Listening practice with real-time feedback and transcripts.</p>
+        <div class="meta">→ engnovate.com</div>
+      </a>
+      <a class="card" href="http://ielts.gg" target="_blank">
+        <div class="icon">📝</div>
+        <h4>IELTS.GG — Planning & Full Mocks</h4>
+        <p>IELTS test planning tools and full mock exams.</p>
+        <div class="meta">→ ielts.gg</div>
+      </a>
+      <a class="card" href="http://ieltsadvantage.com" target="_blank">
+        <div class="icon">🧠</div>
+        <h4>IELTS Advantage</h4>
+        <p>IELTS tips, strategies, and study guides.</p>
+        <div class="meta">→ ieltsadvantage.com</div>
+      </a>
+      <a class="card" href="http://cathoven.ai" target="_blank">
+        <div class="icon">🗣️</div>
+        <h4>Cathoven AI</h4>
+        <p>AI-powered IELTS Speaking practice and evaluation.</p>
+        <div class="meta">→ cathoven.ai</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- IELTS by Band -->
+  <div class="category">
+    <div class="category-header">
+      <h3>🎯 IELTS Level-Specific Materials</h3>
+      <span class="badge">4 levels</span>
+    </div>
+    <div class="ielts-bands">
+      <a class="band-card" href="https://drive.google.com/drive/folders/15pnRGwjCt7kjOcMUAmvRhDh0jUoZnNUU" target="_blank">
+        <div class="level">4.0–5.0</div>
+        <div class="label">Beginner</div>
+      </a>
+      <a class="band-card" href="https://drive.google.com/drive/folders/1kevdwoxy_n1Gl4ZMT5ZJrotdO2_BC12-" target="_blank">
+        <div class="level">5.0–6.5</div>
+        <div class="label">Intermediate</div>
+      </a>
+      <a class="band-card" href="https://drive.google.com/drive/folders/14eW-y8k9CMx6SWo2J5Gmkwa2olI32EjV" target="_blank">
+        <div class="level">6.5–7.5</div>
+        <div class="label">Upper Intermediate</div>
+      </a>
+      <a class="band-card" href="https://drive.google.com/drive/folders/1PRmJgR0C2w3HnakB5DGq4bmQNA8-OUfT" target="_blank">
+        <div class="level">8.5</div>
+        <div class="label">Advanced</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- HSK -->
+  <div class="category">
+    <div class="category-header">
+      <h3>🀄 HSK Chinese Proficiency</h3>
+      <span class="badge">Levels 1–5</span>
+    </div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:12px">Full HSK preparation materials for each level — vocabulary, practice tests, and study resources.</p>
+    <div class="hsk-grid">
+      <a class="hsk-card" href="https://drive.google.com/drive/folders/1dvChpNGMi1zVJYKyUDOxGaoUpZEECJzj" target="_blank">
+        <div class="level">HSK 1</div>
+        <div class="label">Beginner</div>
+      </a>
+      <a class="hsk-card" href="https://drive.google.com/drive/folders/1XDoc2MVXRjil9Qo8FrnB5VIOPrzrRdcn" target="_blank">
+        <div class="level">HSK 2</div>
+        <div class="label">Elementary</div>
+      </a>
+      <a class="hsk-card" href="https://drive.google.com/drive/folders/1hWdrTitzwURdoktdYQPHUORxuWCnAhZp" target="_blank">
+        <div class="level">HSK 3</div>
+        <div class="label">Intermediate</div>
+      </a>
+      <a class="hsk-card" href="https://drive.google.com/drive/folders/1n2c3XuQGcA_viRafFHBVo1FJCvrEg6N4" target="_blank">
+        <div class="level">HSK 4</div>
+        <div class="label">Upper Intermediate</div>
+      </a>
+      <a class="hsk-card" href="https://drive.google.com/drive/folders/1BW4hCDW7ZtF-3X8qko-foraVhhn1kEGv" target="_blank">
+        <div class="level">HSK 5</div>
+        <div class="label">Advanced</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- English Grammar & Vocabulary -->
+  <div class="category">
+    <div class="category-header">
+      <h3>📖 English Grammar & Vocabulary</h3>
+      <span class="badge">B1–C2</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://drive.google.com/file/d/1J_86anSPXsirUQLzfGTuDxC1kWhx-che/view" target="_blank">
+        <div class="icon">📚</div>
+        <h4>B1, B2, C1 Grammar & Vocabulary</h4>
+        <p>Comprehensive grammar and vocabulary guide for intermediate to advanced learners.</p>
+        <div class="meta">B1–C1 · PDF</div>
+      </a>
+      <a class="card" href="https://drive.google.com/file/d/1cGnrN8Gp7sT5PilCLv_MjfespZjzHte6/view" target="_blank">
+        <div class="icon">📗</div>
+        <h4>C1 Vocabulary</h4>
+        <p>Advanced vocabulary list for C1 level English learners.</p>
+        <div class="meta">C1 · PDF</div>
+      </a>
+      <a class="card" href="https://drive.google.com/file/d/1U7qYxSQd2KhSgEyl4tpLAkI54lsu8uQB/view" target="_blank">
+        <div class="icon">📕</div>
+        <h4>C2 Vocabulary</h4>
+        <p>Proficiency-level vocabulary for C2 / near-native English speakers.</p>
+        <div class="meta">C2 · PDF</div>
+      </a>
+      <a class="card" href="https://drive.google.com/file/d/1u9FSImnMc-ikXoXV-16LH5l9Vp1A3Fkb/view" target="_blank">
+        <div class="icon">📘</div>
+        <h4>Grammar B2</h4>
+        <p>Upper-intermediate English grammar reference and exercises.</p>
+        <div class="meta">B2 · PDF</div>
+      </a>
+      <a class="card" href="https://drive.google.com/file/d/1TBsRE08f1RvUA8meMRqur-izW0TbQsHt/view" target="_blank">
+        <div class="icon">📙</div>
+        <h4>Grammar Basics</h4>
+        <p>Foundational English grammar for beginners and elementary learners.</p>
+        <div class="meta">A1–A2 · PDF</div>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Learning Resource Hub — Free educational materials for IELTS, HSK &amp; English learners
+</footer>
+
+<script>
+function toggleTheme() {
+  const d = document.documentElement;
+  const cur = d.getAttribute('data-theme');
+  d.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+  localStorage.setItem('theme', cur === 'dark' ? 'light' : 'dark');
+}
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+</script>
+</body>
+</html>
